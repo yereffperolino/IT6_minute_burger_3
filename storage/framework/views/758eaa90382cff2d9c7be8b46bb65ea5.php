@@ -9,18 +9,9 @@
 <?php endif; ?>
 <?php $component->withAttributes([]); ?>
      <?php $__env->slot('header', null, []); ?> 
-        <div class="flex items-center justify-between">
-            <h2 class="font-black text-xl text-gray-800 uppercase italic leading-tight">
-                Product <span class="text-red-600">Masterlist</span>
-            </h2>
-            <a href="<?php echo e(route('inventory.create')); ?>"
-               class="inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl text-sm uppercase tracking-wider shadow-md transition-all duration-200 active:scale-95">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                </svg>
-                Add Product
-            </a>
-        </div>
+        <h2 class="font-black text-xl text-gray-800 uppercase italic leading-tight">
+            Product <span class="text-red-600">Masterlist</span>
+        </h2>
      <?php $__env->endSlot(); ?>
 
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
@@ -34,7 +25,18 @@
                         <th class="px-6 py-3.5 text-center text-[10px] font-black uppercase tracking-widest">Min Level</th>
                         <th class="px-6 py-3.5 text-center text-[10px] font-black uppercase tracking-widest">Active Batches</th>
                         <th class="px-6 py-3.5 text-center text-[10px] font-black uppercase tracking-widest">Status</th>
-                        <th class="px-6 py-3.5 text-right text-[10px] font-black uppercase tracking-widest">Actions</th>
+                        <th class="px-6 py-3.5 text-right text-[10px] font-black uppercase tracking-widest">
+                            <div class="flex items-center justify-end gap-3">
+                                <span>Actions</span>
+                                <a href="<?php echo e(route('inventory.create')); ?>"
+                                   class="inline-flex items-center gap-1 px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-black rounded-lg text-[10px] uppercase tracking-wider transition active:scale-95">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    Add Product
+                                </a>
+                            </div>
+                        </th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-50">
@@ -68,7 +70,7 @@
                             <?php else: ?>
                                 <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-green-100 text-green-700 text-[10px] font-black rounded-full uppercase border border-green-200">
                                     <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-                                    OK
+                                    Normal
                                 </span>
                             <?php endif; ?>
                         </td>

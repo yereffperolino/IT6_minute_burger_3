@@ -28,10 +28,22 @@
             <div class="bg-gradient-to-r from-yellow-400 to-yellow-500 px-6 py-6">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-yellow-700 text-[10px] font-black uppercase tracking-widest mb-1">Supplier ID #<?php echo e($supplier->id); ?></p>
-                        <h3 class="text-2xl font-black italic uppercase tracking-tight text-red-900"><?php echo e($supplier->supplier_name); ?></h3>
+                        <p class="text-yellow-700 text-[10px] font-black uppercase tracking-widest mb-1">
+                            Supplier ID #<?php echo e($supplier->supplier_id); ?>
+
+                        </p>
+                        <h3 class="text-2xl font-black italic uppercase tracking-tight text-red-900">
+                            <?php echo e($supplier->full_name); ?>
+
+                        </h3>
+                        <?php if($supplier->full_address): ?>
+                            <p class="text-red-800 text-sm font-medium mt-1">
+                                📍 <?php echo e($supplier->full_address); ?>
+
+                            </p>
+                        <?php endif; ?>
                     </div>
-                    <div class="w-12 h-12 bg-red-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <div class="w-12 h-12 bg-red-600 rounded-2xl flex items-center justify-center shadow-lg flex-shrink-0">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
@@ -40,26 +52,63 @@
             </div>
 
             
+            <div class="grid grid-cols-3 divide-x divide-gray-100 border-b border-gray-100">
+                <div class="p-4 text-center">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">First Name</p>
+                    <p class="font-bold text-gray-800"><?php echo e($supplier->first_name); ?></p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Middle Name</p>
+                    <p class="font-bold text-gray-800"><?php echo e($supplier->middle_name ?? '—'); ?></p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Last Name</p>
+                    <p class="font-bold text-gray-800"><?php echo e($supplier->last_name); ?></p>
+                </div>
+            </div>
+
+            
             <div class="grid grid-cols-2 divide-x divide-gray-100">
-                <div class="p-6">
+                <div class="p-5">
                     <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Phone Number</p>
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                         </svg>
                         <p class="font-bold text-gray-800"><?php echo e($supplier->phone_number ?? 'Not provided'); ?></p>
                     </div>
                 </div>
-                <div class="p-6">
+                <div class="p-5">
                     <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Email Address</p>
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
                         <p class="font-bold text-gray-800"><?php echo e($supplier->email ?? 'Not provided'); ?></p>
                     </div>
                 </div>
             </div>
+
+            
+            <?php if($supplier->address || $supplier->city): ?>
+            <div class="p-5 border-t border-gray-100">
+                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Address</p>
+                <div class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-gray-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <div>
+                        <?php if($supplier->address): ?>
+                            <p class="font-bold text-gray-800"><?php echo e($supplier->address); ?></p>
+                        <?php endif; ?>
+                        <?php if($supplier->city): ?>
+                            <p class="text-sm font-medium text-gray-600"><?php echo e($supplier->city); ?></p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <?php endif; ?>
         </div>
 
         
@@ -70,8 +119,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                 </svg>
                 <div>
-                    <p class="font-bold text-gray-600 text-sm"><?php echo e($supplier->deliveryHeaders->count()); ?> delivery record(s) found</p>
-                    <p class="text-xs text-gray-400">Delivery history is tracked automatically when stock is received.</p>
+                    <p class="font-bold text-gray-600 text-sm"><?php echo e($supplier->deliveryHeaders->count()); ?> delivery record(s)</p>
+                    <p class="text-xs text-gray-400">Tracked automatically when stock is received.</p>
                 </div>
             </div>
         </div>

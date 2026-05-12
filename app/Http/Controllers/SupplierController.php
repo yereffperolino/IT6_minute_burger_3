@@ -21,12 +21,19 @@ class SupplierController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'supplier_name' => 'required|string|max:255|unique:suppliers,supplier_name',
-            'phone_number'  => 'nullable|string|max:20',
-            'email'         => 'nullable|email|max:255',
+            'first_name'   => 'required|string|max:100',
+            'middle_name'  => 'nullable|string|max:100',
+            'last_name'    => 'required|string|max:100',
+            'email'        => 'nullable|email|max:255',
+            'phone_number' => 'nullable|string|max:20',
+            'address'      => 'nullable|string|max:500',
+            'city'         => 'nullable|string|max:100',
         ]);
 
-        Supplier::create($request->only('supplier_name', 'phone_number', 'email'));
+        Supplier::create($request->only(
+            'first_name', 'middle_name', 'last_name',
+            'email', 'phone_number', 'address', 'city'
+        ));
 
         return redirect()->route('suppliers.index')
                          ->with('success', 'Supplier created successfully.');
@@ -46,12 +53,19 @@ class SupplierController extends Controller
     public function update(Request $request, Supplier $supplier)
     {
         $request->validate([
-            'supplier_name' => 'required|string|max:255|unique:suppliers,supplier_name,' . $supplier->supplier_id . ',supplier_id',
-            'phone_number'  => 'nullable|string|max:20',
-            'email'         => 'nullable|email|max:255',
+            'first_name'   => 'required|string|max:100',
+            'middle_name'  => 'nullable|string|max:100',
+            'last_name'    => 'required|string|max:100',
+            'email'        => 'nullable|email|max:255',
+            'phone_number' => 'nullable|string|max:20',
+            'address'      => 'nullable|string|max:500',
+            'city'         => 'nullable|string|max:100',
         ]);
 
-        $supplier->update($request->only('supplier_name', 'phone_number', 'email'));
+        $supplier->update($request->only(
+            'first_name', 'middle_name', 'last_name',
+            'email', 'phone_number', 'address', 'city'
+        ));
 
         return redirect()->route('suppliers.index')
                          ->with('success', 'Supplier updated successfully.');

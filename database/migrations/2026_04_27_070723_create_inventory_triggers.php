@@ -7,9 +7,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // ── Trigger 1 ─────────────────────────────────────────────
-        // AFTER INSERT on delivery_details
-        // Adds quantity_received to products.total_quantity
+        // TRIGGER 1 ADD THE RECEIVED QUANTITY TO THE TOTAL QUANTITY OF PRODUCTS
         DB::unprepared('
             CREATE TRIGGER trg_AfterBatchInsert
             AFTER INSERT ON delivery_details
@@ -21,10 +19,8 @@ return new class extends Migration
             END
         ');
 
-        // ── Trigger 2 ─────────────────────────────────────────────
-        // BEFORE INSERT on stock_outs
-        // Prevents over-deduction: rejects the insert if quantity_removed
-        // exceeds the batch remaining_stock
+        // TRIGGER 2 PANG PREVENT PARA KUNG MASUBRAAN OG DEDUC I REJECT NIYA
+
         DB::unprepared('
             CREATE TRIGGER trg_BeforeStockOutInsert
             BEFORE INSERT ON stock_outs
@@ -44,11 +40,8 @@ return new class extends Migration
             END
         ');
 
-        // ── Trigger 3 ─────────────────────────────────────────────
-        // AFTER INSERT on stock_outs
-        // Deducts quantity_removed from:
-        //   1. delivery_details.remaining_stock  (batch level)
-        //   2. products.total_quantity           (product level)
+        // TRIGGER 3 AFTER STOCK OUT MAG DEDUCTS ANG QUANTITY SA BATCH AND TOTAL PRODUCT
+        
         DB::unprepared('
             CREATE TRIGGER trg_AfterStockOutInsert
             AFTER INSERT ON stock_outs

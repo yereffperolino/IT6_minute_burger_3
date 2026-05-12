@@ -13,7 +13,7 @@ class StockOutController extends Controller
 {
     public function create()
     {
-        // Only show products that actually have stock
+        // SHOW ONLY SA MGA NAAY SULOD NA PRODUCT
         $products = Product::where('total_quantity', '>', 0)
                            ->orderBy('product_name')
                            ->get();
@@ -21,12 +21,6 @@ class StockOutController extends Controller
         return view('stockout.create', compact('products'));
     }
 
-    /**
-     * GET /stockout/batches/{product}
-     *
-     * Returns the active batches for a product in FIFO order (earliest
-     * expiration_date first) as JSON, consumed by the stock-out form.
-     */
     public function batches(Product $product)
     {
         $batches = $product->activeBatches()
@@ -54,15 +48,13 @@ class StockOutController extends Controller
             'reason'             => 'required|in:expired,damaged,spoiled',
         ]);
 
-        // ── FIFO: use the batch with the earliest expiration date ──
-        // The form pre-selects the FIFO batch, but we re-validate here
-        // to ensure the selected batch belongs to the product and has stock.
+        // PER BATCH
         $batch = DeliveryDetail::where('delivery_detail_id', $request->delivery_detail_id)
                                ->where('product_id', $request->product_id)
                                ->where('remaining_stock', '>', 0)
                                ->firstOrFail();
 
-        // PHP-level guard (DB trigger trg_BeforeStockOutInsert is the hard stop)
+       
         if ($request->quantity_removed > $batch->remaining_stock) {
             return back()->withErrors([
                 'quantity_removed' => "Only {$batch->remaining_stock} unit(s) remaining in this batch.",
@@ -72,11 +64,8 @@ class StockOutController extends Controller
         $staff = $this->resolveStaff();
 
         DB::transaction(function () use ($request, $batch, $staff) {
-            // Simple create — no manual math needed.
-            // trg_BeforeStockOutInsert validates no over-deduction.
-            // trg_AfterStockOutInsert deducts from:
-            //   delivery_details.remaining_stock
-            //   products.total_quantity
+
+            // TRIGGER 1 and 2 1 is for before stock out and 2 for after stock out
             StockOut::create([
                 'product_id'         => $request->product_id,
                 'staff_id'           => $staff->staff_id,
@@ -85,13 +74,14 @@ class StockOutController extends Controller
                 'reason'             => $request->reason,
                 'date_removed'       => now()->toDateString(),
             ]);
+            
         });
 
         return redirect()->route('dashboard')
                          ->with('success', 'Stock out recorded successfully.');
     }
 
-    // ── Helpers ────────────────────────────────────────────────────
+   
 
     private function resolveStaff(): Staff
     {
@@ -99,13 +89,14 @@ class StockOutController extends Controller
         $staff = Staff::where('user_id', $user->id)->first();
 
         if (!$staff) {
-            $parts = explode(' ', $user->name, 2);
+            $parts = explode(' ', $user->name, 3);
             $staff = Staff::create([
-                'user_id'    => $user->id,
-                'first_name' => $parts[0] ?? 'Staff',
-                'last_name'  => $parts[1] ?? '',
-                'role'       => 'staff',
-                'email'      => $user->email,
+                'user_id'     => $user->id,
+                'first_name'  => $parts[0] ?? 'Staff',
+                'middle_name' => count($parts) === 3 ? $parts[1] : null,
+                'last_name'   => $parts[count($parts) - 1] ?? '',
+                'role'        => 'staff',
+                'email'       => $user->email,
             ]);
         }
 

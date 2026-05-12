@@ -7,23 +7,63 @@
     <form method="POST" action="{{ route('register') }}" class="space-y-5">
         @csrf
 
-        {{-- Name --}}
+        {{-- Name Fields --}}
         <div>
-            <label for="name" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Full Name</label>
-            <x-text-input id="name"
-                          type="text"
-                          name="name"
-                          :value="old('name')"
-                          required
-                          autofocus
-                          autocomplete="name"
-                          placeholder="Juan dela Cruz" />
-            <x-input-error :messages="$errors->get('name')" class="mt-1" />
+            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Full Name</p>
+            <div class="grid grid-cols-3 gap-2">
+                {{-- First Name --}}
+                <div>
+                    <label for="first_name" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                        First <span class="text-red-500">*</span>
+                    </label>
+                    <x-text-input id="first_name"
+                                  type="text"
+                                  name="first_name"
+                                  :value="old('first_name')"
+                                  required
+                                  autofocus
+                                  autocomplete="given-name"
+                                  placeholder="Juan" />
+                    <x-input-error :messages="$errors->get('first_name')" class="mt-1" />
+                </div>
+
+                {{-- Middle Name (optional) --}}
+                <div>
+                    <label for="middle_name" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                        Middle
+                        <span class="text-gray-400 font-medium normal-case text-[10px]">(opt.)</span>
+                    </label>
+                    <x-text-input id="middle_name"
+                                  type="text"
+                                  name="middle_name"
+                                  :value="old('middle_name')"
+                                  autocomplete="additional-name"
+                                  placeholder="Santos" />
+                    <x-input-error :messages="$errors->get('middle_name')" class="mt-1" />
+                </div>
+
+                {{-- Last Name --}}
+                <div>
+                    <label for="last_name" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                        Last <span class="text-red-500">*</span>
+                    </label>
+                    <x-text-input id="last_name"
+                                  type="text"
+                                  name="last_name"
+                                  :value="old('last_name')"
+                                  required
+                                  autocomplete="family-name"
+                                  placeholder="dela Cruz" />
+                    <x-input-error :messages="$errors->get('last_name')" class="mt-1" />
+                </div>
+            </div>
         </div>
 
         {{-- Email --}}
         <div>
-            <label for="email" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Email Address</label>
+            <label for="email" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                Email Address <span class="text-red-500">*</span>
+            </label>
             <x-text-input id="email"
                           type="email"
                           name="email"
@@ -36,7 +76,9 @@
 
         {{-- Password --}}
         <div>
-            <label for="password" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Password</label>
+            <label for="password" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                Password <span class="text-red-500">*</span>
+            </label>
             <x-text-input id="password"
                           type="password"
                           name="password"
@@ -48,7 +90,9 @@
 
         {{-- Confirm Password --}}
         <div>
-            <label for="password_confirmation" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Confirm Password</label>
+            <label for="password_confirmation" class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                Confirm Password <span class="text-red-500">*</span>
+            </label>
             <x-text-input id="password_confirmation"
                           type="password"
                           name="password_confirmation"

@@ -17,14 +17,12 @@ class Product extends Model
         'total_quantity',
     ];
 
-    // ── Relationships ──────────────────────────────────────────────
 
     public function deliveryDetails(): HasMany
     {
         return $this->hasMany(DeliveryDetail::class, 'product_id', 'product_id');
     }
 
-    /** Active batches with remaining stock, ordered FIFO (earliest expiry first) */
     public function activeBatches(): HasMany
     {
         return $this->hasMany(DeliveryDetail::class, 'product_id', 'product_id')
@@ -37,8 +35,6 @@ class Product extends Model
     {
         return $this->hasMany(StockOut::class, 'product_id', 'product_id');
     }
-
-    // ── Accessors ──────────────────────────────────────────────────
 
     public function getIsLowStockAttribute(): bool
     {

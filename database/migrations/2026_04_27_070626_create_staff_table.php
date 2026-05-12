@@ -12,8 +12,9 @@ return new class extends Migration
             $table->id('staff_id');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->string('first_name');
+            $table->string('middle_name')->nullable();   // optional
             $table->string('last_name');
-            $table->string('role')->default('staff'); // e.g. staff, manager, admin
+            $table->string('role')->default('staff');    // staff, manager, admin
             $table->string('email')->unique();
             $table->timestamps();
         });

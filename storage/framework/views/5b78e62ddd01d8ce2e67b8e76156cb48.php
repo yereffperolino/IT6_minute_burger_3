@@ -56,28 +56,40 @@
                         <span class="w-5 h-5 bg-red-600 text-white rounded-full flex items-center justify-center text-[9px] font-black">1</span>
                         Supplier Information
                     </h4>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="md:col-span-3">
+                    <div class="grid grid-cols-3 gap-3 mb-3">
+                        <div>
                             <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
-                                Supplier Name <span class="text-red-500">*</span>
+                                First Name <span class="text-red-500">*</span>
                             </label>
-                            <input type="text" name="supplier_name" value="<?php echo e(old('supplier_name')); ?>"
-                                   list="supplier-list"
+                            <input type="text" name="supplier_first_name" value="<?php echo e(old('supplier_first_name')); ?>"
                                    class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
-                                   placeholder="e.g. MB Central Commissary" required>
-                            <datalist id="supplier-list">
-                                <?php $__currentLoopData = $suppliers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                    <option value="<?php echo e($s->supplier_name); ?>">
-                                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                            </datalist>
+                                   placeholder="Juan" required>
                         </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                                Middle Name <span class="text-gray-400 font-medium normal-case">(optional)</span>
+                            </label>
+                            <input type="text" name="supplier_middle_name" value="<?php echo e(old('supplier_middle_name')); ?>"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
+                                   placeholder="Santos">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                                Last Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" name="supplier_last_name" value="<?php echo e(old('supplier_last_name')); ?>"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
+                                   placeholder="dela Cruz" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Phone</label>
                             <input type="text" name="supplier_phone" value="<?php echo e(old('supplier_phone')); ?>"
                                    class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
                                    placeholder="09XX-XXX-XXXX">
                         </div>
-                        <div class="md:col-span-2">
+                        <div>
                             <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Email</label>
                             <input type="email" name="supplier_email" value="<?php echo e(old('supplier_email')); ?>"
                                    class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"

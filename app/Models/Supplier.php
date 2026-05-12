@@ -10,9 +10,13 @@ class Supplier extends Model
     protected $primaryKey = 'supplier_id';
 
     protected $fillable = [
-        'supplier_name',
-        'phone_number',
+        'first_name',
+        'middle_name',   // optional
+        'last_name',
         'email',
+        'phone_number',
+        'address',
+        'city',
     ];
 
     // ── Relationships ──────────────────────────────────────────────
@@ -20,5 +24,25 @@ class Supplier extends Model
     public function deliveryHeaders(): HasMany
     {
         return $this->hasMany(DeliveryHeader::class, 'supplier_id', 'supplier_id');
+    }
+
+    // ── Accessors ──────────────────────────────────────────────────
+
+    /** Full name: "First M. Last" or "First Last" */
+    public function getFullNameAttribute(): string
+    {
+        if ($this->middle_name) {
+            $initial = strtoupper(substr($this->middle_name, 0, 1)) . '.';
+            return "{$this->first_name} {$initial} {$this->last_name}";
+        }
+        return "{$this->first_name} {$this->last_name}";
+    }
+
+    /** Full address: "Address, City" */
+    public function getFullAddressAttribute(): string
+    {
+        return collect([$this->address, $this->city])
+            ->filter()
+            ->implode(', ');
     }
 }

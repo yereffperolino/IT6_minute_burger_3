@@ -21,7 +21,7 @@
                     </svg>
                 </div>
                 <div>
-                    <h3 class="font-black text-red-900 uppercase text-sm tracking-wider">Editing: {{ $supplier->supplier_name }}</h3>
+                    <h3 class="font-black text-red-900 uppercase text-sm tracking-wider">Editing: {{ $supplier->full_name }}</h3>
                     <p class="text-red-800 text-xs font-medium">Supplier ID #{{ $supplier->supplier_id }}</p>
                 </div>
             </div>
@@ -40,27 +40,79 @@
                     </div>
                 @endif
 
+                {{-- Name Fields --}}
                 <div>
-                    <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
-                        Supplier Name <span class="text-red-500">*</span>
-                    </label>
-                    <input type="text" name="supplier_name" value="{{ old('supplier_name', $supplier->supplier_name) }}"
-                           class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
-                           required>
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Contact Person</p>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                                First Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" name="first_name"
+                                   value="{{ old('first_name', $supplier->first_name) }}"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
+                                   required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                                Middle Name
+                                <span class="text-gray-400 font-medium normal-case">(optional)</span>
+                            </label>
+                            <input type="text" name="middle_name"
+                                   value="{{ old('middle_name', $supplier->middle_name) }}"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">
+                                Last Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" name="last_name"
+                                   value="{{ old('last_name', $supplier->last_name) }}"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
+                                   required>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Phone</label>
-                        <input type="text" name="phone_number" value="{{ old('phone_number', $supplier->phone_number) }}"
-                               class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
-                               placeholder="09XX-XXX-XXXX">
+                {{-- Contact Info --}}
+                <div>
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Contact Information</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Phone Number</label>
+                            <input type="text" name="phone_number"
+                                   value="{{ old('phone_number', $supplier->phone_number) }}"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
+                                   placeholder="09XX-XXX-XXXX">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Email Address</label>
+                            <input type="email" name="email"
+                                   value="{{ old('email', $supplier->email) }}"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
+                                   placeholder="supplier@example.com">
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Email</label>
-                        <input type="email" name="email" value="{{ old('email', $supplier->email) }}"
-                               class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
-                               placeholder="supplier@example.com">
+                </div>
+
+                {{-- Address --}}
+                <div>
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Address</p>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">Address</label>
+                            <input type="text" name="address"
+                                   value="{{ old('address', $supplier->address) }}"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
+                                   placeholder="123 Rizal St., Brgy. San Jose">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-600 uppercase tracking-wider mb-1.5">City</label>
+                            <input type="text" name="city"
+                                   value="{{ old('city', $supplier->city) }}"
+                                   class="w-full rounded-xl border-gray-300 focus:ring-red-600 focus:border-red-600 shadow-sm font-bold"
+                                   placeholder="Sta. Maria, Bulacan">
+                        </div>
                     </div>
                 </div>
 
